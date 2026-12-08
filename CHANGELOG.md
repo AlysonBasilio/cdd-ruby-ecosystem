@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0
 
 - Add seven focused RuboCop cops for scope- and rule-specific budgets.
 - Add opt-in persistent result caching, worker threads, and RBS declaration evidence.
