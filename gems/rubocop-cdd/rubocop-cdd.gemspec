@@ -6,6 +6,7 @@ Gem::Specification.new do |spec|
   spec.summary = "RuboCop integration for Cognitive-Driven Development"
   spec.authors = ["CDD Ruby contributors"]
   spec.license = "MIT"
+  spec.homepage = "https://github.com/AlysonBasilio/cdd-ruby-ecosystem"
   spec.required_ruby_version = ">= 3.3"
   spec.files = Dir.chdir(__dir__) { Dir["lib/**/*.rb", "config/*.yml", "README.md", "LICENSE"] }
   spec.metadata = { "default_lint_roller_plugin" => "RuboCop::CDD::Plugin" }

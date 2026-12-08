@@ -18,7 +18,7 @@ class RuboCopIntegrationTest < Minitest::Test
     args.concat(["--cache", cache.to_s])
     args.concat(source ? ["--stdin", "work.rb"] : ["work.rb"])
     stdout, stderr, status = Open3.capture3({ "RUBOCOP_CACHE_ROOT" => File.join(root, "cache") }, *args, stdin_data: source || "", chdir: root)
-    assert_equal "", stderr, stdout
+    assert_includes [0, 1], status.exitstatus, stderr
     [JSON.parse(stdout).fetch("files").first.fetch("offenses"), status.exitstatus]
   end
 

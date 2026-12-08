@@ -6,6 +6,7 @@ Gem::Specification.new do |spec|
   spec.summary = "Explainable intrinsic complexity analysis for Ruby"
   spec.authors = ["CDD Ruby contributors"]
   spec.license = "MIT"
+  spec.homepage = "https://github.com/AlysonBasilio/cdd-ruby-ecosystem"
   spec.required_ruby_version = ">= 3.3"
   spec.files = Dir.chdir(__dir__) { Dir["lib/**/*.rb", "exe/cdd", "README.md", "LICENSE"] }
   spec.bindir = "exe"
