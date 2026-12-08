@@ -1,0 +1,4 @@
+version: 1
+profile: original
+project:
+  include: ['gems/*/lib/**/*.rb']

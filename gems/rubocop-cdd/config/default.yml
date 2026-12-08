@@ -1,0 +1,6 @@
+CDD/IntrinsicComplexity:
+  Description: Reports units that exceed the configured intrinsic complexity limit.
+  Enabled: true
+  VersionAdded: '0.1'
+  ConfigFile: null
+  Thresholds: {}

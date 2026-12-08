@@ -1,0 +1,44 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ruby: ['3.3', '3.4', '4.0']
+        rubocop: ['= 1.75.0', '>= 1.75']
+    env:
+      CDD_RUBOCOP_VERSION: ${{ matrix.rubocop }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+      - run: bundle update rubocop
+      - run: bundle exec rake test
+      - run: bundle exec ruby script/coverage.rb
+      - run: bundle exec rubocop --only Lint/Syntax
+      - name: Audit resolved dependencies
+        run: |
+          gem install bundler-audit --no-document
+          bundle-audit check --update
+      - name: CDD self-analysis
+        run: |
+          status=0
+          bundle exec cdd analyze --format json > cdd-report.json || status=$?
+          test "$status" -le 1
+      - name: Build packages
+        run: |
+          mkdir pkg
+          (cd gems/cdd-ruby && gem build cdd-ruby.gemspec -o ../../pkg/cdd-ruby-0.1.0.gem)
+          (cd gems/rubocop-cdd && gem build rubocop-cdd.gemspec -o ../../pkg/rubocop-cdd-0.1.0.gem)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdd-ruby-${{ matrix.ruby }}-${{ strategy.job-index }}
+          path: |
+            cdd-report.json
+            pkg/*.gem

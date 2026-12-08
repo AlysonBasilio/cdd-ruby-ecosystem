@@ -1,0 +1,7 @@
+require "prism"
+require_relative "cdd/version"
+require_relative "cdd/configuration"
+require_relative "cdd/result"
+require_relative "cdd/index"
+require_relative "cdd/scoring"
+require_relative "cdd/analyzer"

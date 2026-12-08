@@ -1,0 +1,7 @@
+plugins:
+  - rubocop-cdd
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  Exclude:
+    - 'gems/cdd-ruby/test/fixtures/**/*'

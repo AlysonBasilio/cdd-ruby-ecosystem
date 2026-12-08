@@ -1,0 +1,3 @@
+#!/usr/bin/env ruby
+require "cdd/cli"
+exit CDD::CLI.run(ARGV)

@@ -1,0 +1,14 @@
+require_relative "lib/cdd/version"
+
+Gem::Specification.new do |spec|
+  spec.name = "cdd-ruby"
+  spec.version = CDD::VERSION
+  spec.summary = "Explainable intrinsic complexity analysis for Ruby"
+  spec.authors = ["CDD Ruby contributors"]
+  spec.license = "MIT"
+  spec.required_ruby_version = ">= 3.3"
+  spec.files = Dir.chdir(__dir__) { Dir["lib/**/*.rb", "exe/cdd", "README.md", "LICENSE"] }
+  spec.bindir = "exe"
+  spec.executables = ["cdd"]
+  spec.add_dependency "prism", "~> 1.0"
+end
