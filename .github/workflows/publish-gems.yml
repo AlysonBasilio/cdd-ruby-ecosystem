@@ -37,10 +37,13 @@ jobs:
           set -euo pipefail
           for name in cdd-ruby rubocop-cdd; do
             package="$name-0.1.0.gem"
-            url="https://rubygems.org/downloads/$package"
-            status=$(curl --silent --show-error --location --output "/tmp/$package" --write-out '%{http_code}' "$url")
+            version_url="https://rubygems.org/api/v2/rubygems/$name/versions/0.1.0.json"
+            status=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "$version_url")
             case "$status" in
-              200) cmp "$package" "/tmp/$package" ;;
+              200)
+                curl --fail --silent --show-error --location "https://rubygems.org/downloads/$package" --output "/tmp/$package"
+                cmp "$package" "/tmp/$package"
+                ;;
               404) gem push "$package" ;;
               *) echo "Unexpected registry HTTP status: $status" >&2; exit 1 ;;
             esac
