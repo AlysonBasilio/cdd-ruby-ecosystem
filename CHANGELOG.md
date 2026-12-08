@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0
 
 - Compare Git snapshots and report changed and affected units, including staged analysis.
 - Resolve literal constant aliases and ancestor dependencies, classify ambiguous and known external references, and record Rails association and hook evidence.
