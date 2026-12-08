@@ -11,7 +11,7 @@ module CDD
     STDLIB = %w[Benchmark CSV Date DateTime Digest FileUtils JSON Monitor Open3 OpenSSL OptionParser Pathname Psych Set StringIO Tempfile URI YAML Zlib].freeze
     FRAMEWORKS = %w[ActionCable ActionController ActionDispatch ActionMailer ActionText ActionView ActiveJob ActiveModel ActiveRecord ActiveStorage ActiveSupport Rails].freeze
 
-    def initialize(trees, dependency_roots: {})
+    def initialize(trees, dependency_roots: {}, signatures: [], concurrent: false)
       @names = {}
       @assignments = Hash.new { |hash, key| hash[key] = [] }
       @ancestor_references = Hash.new { |hash, key| hash[key] = [] }
@@ -42,6 +42,8 @@ module CDD
         end.uniq.freeze
       end.freeze
       @lookup_cache = {}
+      @signature_names = signatures.to_h { |name| [name, true] }
+      @lookup_lock = Mutex.new if concurrent
     end
 
     def declaration(node, context)
@@ -75,7 +77,12 @@ module CDD
     def lookup(raw, context)
       return uncached_lookup(raw, context) unless @lookup_cache
 
-      @lookup_cache[[raw, context]] ||= uncached_lookup(raw, context)
+      key = [raw, context]
+      if @lookup_lock
+        @lookup_lock.synchronize { @lookup_cache[key] ||= uncached_lookup(raw, context) }
+      else
+        @lookup_cache[key] ||= uncached_lookup(raw, context)
+      end
     end
 
     private
@@ -85,6 +92,10 @@ module CDD
       return target if target
 
       root = raw.delete_prefix("::")
+      namespaces = raw.start_with?("::") ? [""] : [*context.nesting, ""]
+      signature = namespaces.lazy.map { |namespace| join(namespace, root) }.find { |name| @signature_names&.key?(name) }
+      return Target.new(signature, "rbs") if signature
+
       name = root
       until name.empty?
         kind = @external_kinds[name]

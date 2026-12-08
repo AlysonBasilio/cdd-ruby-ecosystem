@@ -48,10 +48,10 @@ module CDD
           [path, mode, object]
         end
       end
-      ruby = entries.select { |path, mode| path.end_with?(".rb") && %w[100644 100755].include?(mode) && yield(path) }
-      return {} if ruby.empty?
+      source_entries = entries.select { |path, mode| path.end_with?(".rb", ".rbs") && %w[100644 100755].include?(mode) && yield(path) }
+      return {} if source_entries.empty?
 
-      objects = ruby.map(&:last).uniq
+      objects = source_entries.map(&:last).uniq
       data = git(root, "cat-file", "--batch", input: objects.join("\n") + "\n")
       cursor = 0
       blobs = objects.to_h do |object|
@@ -67,7 +67,7 @@ module CDD
         cursor += size.to_i + 1
         [object, source]
       end
-      ruby.to_h { |path, _, object| [path, blobs.fetch(object)] }
+      source_entries.to_h { |path, _, object| [path, blobs.fetch(object)] }
     end
 
     def git(root, *args, input: "")

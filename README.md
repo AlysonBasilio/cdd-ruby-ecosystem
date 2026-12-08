@@ -53,13 +53,15 @@ Run from the chosen project root. The cop uses the current RuboCop source buffer
 
 ```sh
 mkdir -p pkg
-(cd gems/cdd-ruby && gem build cdd-ruby.gemspec -o ../../pkg/cdd-ruby-0.2.0.gem)
-(cd gems/rubocop-cdd && gem build rubocop-cdd.gemspec -o ../../pkg/rubocop-cdd-0.2.0.gem)
-gem install ./pkg/cdd-ruby-0.2.0.gem
-gem install ./pkg/rubocop-cdd-0.2.0.gem
+(cd gems/cdd-ruby && gem build cdd-ruby.gemspec -o ../../pkg/cdd-ruby-0.3.0.gem)
+(cd gems/rubocop-cdd && gem build rubocop-cdd.gemspec -o ../../pkg/rubocop-cdd-0.3.0.gem)
+gem install ./pkg/cdd-ruby-0.3.0.gem
+gem install ./pkg/rubocop-cdd-0.3.0.gem
 cdd version
 ```
 
 See [methodology](docs/research.md), [configuration](docs/configuration.md), [rules and limitations](docs/rules.md), [architecture](docs/adr/0001-analysis.md), and [implementation status](docs/status.md).
 
 For pull requests, `cdd analyze --changed-only --base origin/main` reports changed and affected units. Use `--staged` to compare the index with the base. See the [report format](docs/reporting.md), [changelog](CHANGELOG.md), and [release procedure](docs/releasing.md).
+
+For local editor diagnostics, see [CDD language server setup](docs/editor-integration.md). For automated reviews, use the JSON or SARIF report and inspect rule findings before recommending refactors. Preserve behavior, test the change, and explain any tradeoff that increases coupling or complexity.

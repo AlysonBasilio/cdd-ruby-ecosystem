@@ -1,0 +1,3 @@
+#!/usr/bin/env ruby
+require "cdd/language_server"
+exit CDD::LanguageServer.new($stdin, $stdout).run

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- Add seven focused RuboCop cops for scope- and rule-specific budgets.
+- Add opt-in persistent result caching, worker threads, and RBS declaration evidence.
+- Ship the `cdd-lsp` language server and a standalone HTML report.
+- Add a reproducible historical pilot and protocols for human and agent evaluation.
+
 ## 0.2.0
 
 - Compare Git snapshots and report changed and affected units, including staged analysis.

@@ -9,3 +9,5 @@ A unit records an opaque ID, name, scope, file, declaration location, source fin
 `metrics.scopes` gives the distribution for each selected scope, including median, nearest-rank 95th percentile, maximum, and the ten highest-scoring units. Compliance is the share of units at or below their configured threshold among units that have a threshold. Dependency frequencies count occurrences in each file once. The project score remains a sum of code characteristics and does not rank software quality.
 
 Text and Markdown summarize scores and limits. The `explain` command additionally lists source-located findings and dependency evidence. SARIF reports threshold violations with tool notifications for diagnostics. CSV provides a flat unit table.
+
+Use `--format html` for a standalone, printable report. It includes scope, score, threshold and status for every reported unit and displays parser diagnostics for incomplete reports. `cdd explain --format html` adds an expandable per-rule breakdown. The report works offline and contains no scripts.

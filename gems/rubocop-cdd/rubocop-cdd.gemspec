@@ -10,7 +10,7 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.3"
   spec.files = Dir.chdir(__dir__) { Dir["lib/**/*.rb", "config/*.yml", "README.md", "LICENSE"] }
   spec.metadata = { "default_lint_roller_plugin" => "RuboCop::CDD::Plugin" }
-  spec.add_dependency "cdd-ruby", "~> 0.2.0"
+  spec.add_dependency "cdd-ruby", "~> 0.3.0"
   spec.add_dependency "lint_roller", "~> 1.1"
   spec.add_dependency "rubocop", ">= 1.75", "< 2"
 end

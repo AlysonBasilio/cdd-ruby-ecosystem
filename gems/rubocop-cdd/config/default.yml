@@ -4,3 +4,55 @@ CDD/IntrinsicComplexity:
   VersionAdded: '0.1'
   ConfigFile: null
   Thresholds: {}
+
+CDD/InternalCoupling:
+  Description: Reports internal coupling above its configured limit.
+  Enabled: false
+  VersionAdded: '0.3'
+  ConfigFile: null
+  Thresholds: {}
+  Maximum: 5
+
+CDD/MethodComplexity:
+  Description: Reports method complexity above its configured limit.
+  Enabled: false
+  VersionAdded: '0.3'
+  ConfigFile: null
+  Thresholds: {}
+
+CDD/ClassComplexity:
+  Description: Reports class complexity above its configured limit.
+  Enabled: false
+  VersionAdded: '0.3'
+  ConfigFile: null
+  Thresholds: {}
+
+CDD/ModuleComplexity:
+  Description: Reports module complexity above its configured limit.
+  Enabled: false
+  VersionAdded: '0.3'
+  ConfigFile: null
+  Thresholds: {}
+
+CDD/FileComplexity:
+  Description: Reports file complexity above its configured limit.
+  Enabled: false
+  VersionAdded: '0.3'
+  ConfigFile: null
+  Thresholds: {}
+
+CDD/MetaprogrammingComplexity:
+  Description: Reports metaprogramming complexity above its configured limit.
+  Enabled: false
+  VersionAdded: '0.3'
+  ConfigFile: null
+  Thresholds: {}
+  Maximum: 5
+
+CDD/RailsComplexity:
+  Description: Reports Rails DSL complexity above its configured limit.
+  Enabled: false
+  VersionAdded: '0.3'
+  ConfigFile: null
+  Thresholds: {}
+  Maximum: 5

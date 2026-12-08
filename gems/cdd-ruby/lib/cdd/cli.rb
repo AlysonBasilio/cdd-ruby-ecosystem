@@ -5,6 +5,7 @@ require_relative "baseline"
 require_relative "git"
 require_relative "project_changes"
 require_relative "sarif"
+require_relative "html"
 
 module CDD
   class CLI
@@ -45,7 +46,7 @@ module CDD
           @overrides["path_thresholds"] = {}
           config = configuration
         end
-        analyzer = Analyzer.new(configuration: config)
+        analyzer = Analyzer.new(configuration: config, workers: @options.fetch(:workers, 1), cache: @options[:cache])
         if @options[:changed] || @options[:base] || @options[:staged]
           raise Error, "Git mode is available for analysis of the complete project" if command == "baseline" || !args.empty?
           base = @options.fetch(:base, "HEAD")
@@ -82,7 +83,9 @@ module CDD
         parser.on("--profile NAME") { |value| @overrides["profile"] = value }
         parser.on("--scope NAME") { |value| @overrides["analysis"] = { "scopes" => value.split(",") } }
         parser.on("--threshold NUMBER", Float) { |value| @options[:threshold] = value }
-        parser.on("--format FORMAT", %w[text json markdown sarif csv]) { |value| @options[:format] = value }
+        parser.on("--format FORMAT", %w[text json markdown sarif csv html]) { |value| @options[:format] = value }
+        parser.on("--workers N", Integer) { |value| @options[:workers] = value }
+        parser.on("--cache DIR") { |value| @options[:cache] = value }
         parser.on("--changed-only") { @options[:changed] = true }
         parser.on("--staged") { @options[:staged] = true }
         parser.on("--base REVISION") { |value| @options[:base] = value }
@@ -94,6 +97,7 @@ module CDD
     def report(result, explain, metadata = nil)
       case @options[:format]
       when "sarif" then @out.puts(JSON.pretty_generate(SARIF.report(result)))
+      when "html" then @out.puts(HTML.report(result, metadata: metadata, explain: explain))
       when "csv"
         table = CSV.new(@out)
         table << %w[file line name scope score threshold exceeded_by violation]

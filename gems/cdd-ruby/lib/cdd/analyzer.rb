@@ -6,8 +6,14 @@ module CDD
 
     PreparedProject = Data.define(:root, :inputs, :trees, :diagnostics, :index)
 
-    def initialize(configuration: Configuration.new)
+    def initialize(configuration: Configuration.new, workers: 1, cache: nil)
+      unless workers.is_a?(Integer) && workers.between?(1, 32)
+        raise Error, "workers must be an integer between 1 and 32"
+      end
+
       @configuration = configuration
+      @workers = workers
+      @cache = AnalysisCache.new(cache) if cache
     end
 
     def analyze_source(source, path: "(source)")
@@ -84,7 +90,7 @@ module CDD
       inputs = select_files(root, [root]).map do |path|
         [path.delete_prefix(root + File::SEPARATOR), Digest::SHA256.file(path).hexdigest]
       end
-      Digest::SHA256.hexdigest(JSON.generate([VERSION, configuration.fingerprint, inputs]))
+      Digest::SHA256.hexdigest(JSON.generate([*runtime_versions(inputs.map(&:first)), configuration.fingerprint, inputs]))
     rescue SystemCallError => e
       raise Error, e.message
     end
@@ -103,7 +109,8 @@ module CDD
         raise Error, "Input does not exist: #{path}" unless File.exist?(absolute)
 
         if File.directory?(absolute)
-          Dir.glob("**/*.rb", base: absolute).filter_map do |entry|
+          pattern = configuration.signature_patterns.empty? ? "**/*.rb" : "**/*.{rb,rbs}"
+          Dir.glob(pattern, base: absolute).filter_map do |entry|
             file = File.join(absolute, entry)
             next unless File.file?(file) || File.symlink?(file)
             relative = Pathname.new(file).relative_path_from(Pathname.new(root)).to_s
@@ -135,42 +142,88 @@ module CDD
     end
 
     def analyze_inputs(inputs, selected: inputs.keys)
-      trees, diagnostics = parse_inputs(inputs)
-      score_inputs(trees, diagnostics, build_index(trees), selected)
+      calculate = lambda do
+        trees, diagnostics = parse_inputs(inputs)
+        [collect_units(trees, build_index(trees), selected), diagnostics]
+      end
+      if @cache && inputs.values.all?(String)
+        payload = [*runtime_versions(inputs.keys),
+          configuration.fingerprint, selected.sort,
+          inputs.map { |path, source| [path, source.encoding.name, Digest::SHA256.hexdigest(source)] }]
+        key = Digest::SHA256.hexdigest(JSON.generate(payload))
+        units, diagnostics = @cache.fetch(key, &calculate)
+      else
+        units, diagnostics = calculate.call
+      end
+      result_for(units, diagnostics)
+    end
+
+    def runtime_versions(paths)
+      uses_signatures = paths.any? { |name| name.end_with?(".rbs") }
+      require "rbs" if uses_signatures
+      [VERSION, RUBY_VERSION, Prism::VERSION, uses_signatures ? RBS::VERSION : nil]
     end
 
     def parse_inputs(inputs)
+      parsed = ordered_map(inputs.to_a) { |path, source| parse_input(path, source) }
       trees = {}
       diagnostics = []
-      inputs.each do |path, source|
-        if source.is_a?(SystemCallError)
-          diagnostics << { file: path, message: source.message }
-          next
-        end
-        parsed = Prism.parse(source, filepath: path)
-        if parsed.success?
-          trees[path] = parsed.value
-        else
-          parsed.errors.each do |error|
-            diagnostics << {
-              file: path, line: error.location.start_line,
-              column: error.location.start_column + 1, message: error.message
-            }
-          end
-        end
+      parsed.each do |path, tree, messages|
+        trees[path] = tree if tree
+        diagnostics.concat(messages)
       end
       [trees, diagnostics]
     end
 
+    def parse_input(path, source)
+      return [path, nil, [{ file: path, message: source.message }]] if source.is_a?(SystemCallError)
+
+      if path.end_with?(".rbs")
+        names, messages = Signatures.parse(source, path)
+        return [path, names, messages]
+      end
+      parsed = Prism.parse(source, filepath: path)
+      return [path, parsed.value, []] if parsed.success?
+
+      [path, nil, parsed.errors.map do |error|
+        { file: path, line: error.location.start_line,
+          column: error.location.start_column + 1, message: error.message }
+      end]
+    end
+
     def build_index(trees)
-      Index.new(trees.values, dependency_roots: configuration.dependency_roots)
+      ruby, signatures = trees.values.partition { |tree| tree.is_a?(Prism::ProgramNode) }
+      Index.new(ruby, dependency_roots: configuration.dependency_roots,
+        signatures: signatures.flatten, concurrent: @workers > 1)
     end
 
     def score_inputs(trees, diagnostics, index, selected)
-      units = selected.sort.flat_map do |path|
+      result_for(collect_units(trees, index, selected), diagnostics)
+    end
+
+    def collect_units(trees, index, selected)
+      ordered_map(selected.sort) do |path|
         tree = trees[path]
-        tree ? Scoring.new(index, configuration, path).analyze(tree) : []
+        tree.is_a?(Prism::ProgramNode) ? Scoring.new(index, configuration, path).analyze(tree) : []
+      end.flatten(1)
+    end
+
+    def ordered_map(items, &block)
+      return items.map(&block) if @workers == 1 || items.size < 2
+
+      count = [@workers, items.size].min
+      threads = items.each_slice((items.size + count - 1) / count).map do |slice|
+        Thread.new(slice) do |batch|
+          Thread.current.report_on_exception = false
+          batch.map(&block)
+        end
       end
+      threads.map(&:value).flatten(1)
+    ensure
+      threads&.each { |thread| thread.join rescue nil }
+    end
+
+    def result_for(units, diagnostics)
       files = units.select { |unit| unit.scope == "file" }
       findings = files.flat_map(&:findings)
       if configuration.scopes.include?("project")

@@ -8,9 +8,10 @@ Gem::Specification.new do |spec|
   spec.license = "MIT"
   spec.homepage = "https://github.com/AlysonBasilio/cdd-ruby-ecosystem"
   spec.required_ruby_version = ">= 3.3"
-  spec.files = Dir.chdir(__dir__) { Dir["lib/**/*.rb", "exe/cdd", "README.md", "LICENSE"] }
+  spec.files = Dir.chdir(__dir__) { Dir["lib/**/*.rb", "exe/cdd", "exe/cdd-lsp", "README.md", "LICENSE"] }
   spec.bindir = "exe"
-  spec.executables = ["cdd"]
+  spec.executables = ["cdd", "cdd-lsp"]
   spec.add_dependency "prism", "~> 1.0"
   spec.add_dependency "csv", "~> 3.3"
+  spec.add_dependency "rbs", "~> 3.8"
 end

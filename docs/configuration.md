@@ -57,3 +57,18 @@ coupling:
 The last matching pattern that specifies a scope overrides its default. The unit ID comes from JSON output. An exception applies only to its exact unit and policy, and the comparison still reports the change. Editing an exception does not invalidate the baseline score snapshot. A uniquely named class, module, or qualified method can match across file moves. Reopened or repeated declarations retain their original path-based IDs when a match would be ambiguous.
 
 Use `cdd analyze --changed-only --base origin/main` to compare the base commit with the working tree, or add `--staged` to inspect only the Git index. The resolver sees all selected files in both snapshots. The report lists units whose source changed and untouched units whose score or dependency evidence changed. Exits depend on the reported units. The JSON `git` object includes the change statuses, removed unit IDs, and the pinned base commit. Project totals and metrics still describe the complete current snapshot. The historical comparison reads regular Ruby blobs using Git and applies the current selection rules. Git rename detection can recognize staged and tracked renames. Untracked destination files may appear as additions paired with deletions.
+
+## Optional RBS signatures
+
+```yaml
+project:
+  signatures: ['sig/**/*.rbs']
+```
+
+CDD parses matching RBS files and uses declared names as zero-weight evidence when Ruby source does not resolve the reference. An RBS declaration does not establish that its implementation is an internal Ruby component. Type signatures are evidence for constant names. Calls, return types, overload selection, aliases in signature declarations, and type inference remain outside this integration. Invalid selected RBS files make a report incomplete. Signature-aware runs use profile version 3.
+
+## Cache and workers
+
+Use `cdd analyze --cache /path/to/private/cache` or pass `cache:` to `CDD::Analyzer.new`. The cache stores successful analysis results as JSON. File content and encoding, selected paths, configuration, tool and parser versions, and RBS signatures contribute to its key. Changing a dependency invalidates previously cached results for callers. Use a directory controlled by the account running CDD. Remove the directory when the stored snapshots are no longer needed.
+
+Use `--workers N` or `workers:` to opt into multiple Ruby threads for parsing and file scoring. The default is one worker. Results stay in deterministic order. The Ruby runtime and workload determine whether threads reduce elapsed time.

@@ -2,9 +2,9 @@
 
 ## Published version
 
-Version 0.1.0 of both gems is available under the MIT license on [GitHub](https://github.com/AlysonBasilio/cdd-ruby-ecosystem/releases/tag/v0.1.0) and on RubyGems for [cdd-ruby](https://rubygems.org/gems/cdd-ruby/versions/0.1.0) and [rubocop-cdd](https://rubygems.org/gems/rubocop-cdd/versions/0.1.0).
+Version 0.2.0 of both gems is available under the MIT license on [GitHub](https://github.com/AlysonBasilio/cdd-ruby-ecosystem/releases/tag/v0.2.0) and on RubyGems for [cdd-ruby](https://rubygems.org/gems/cdd-ruby/versions/0.2.0) and [rubocop-cdd](https://rubygems.org/gems/rubocop-cdd/versions/0.2.0).
 
-## 0.2.0 release candidate
+## 0.2.0 capabilities
 
 | Phase | Deliverable |
 | --- | --- |
@@ -29,4 +29,12 @@ The [benchmark results](benchmarks.md) document the analyzed datasets and enviro
 
 Ruby permits runtime definitions and rebindings, custom lookup, and autoload order that static analysis cannot infer reliably. Rails can calculate association classes, delegate targets, or callback chains at runtime. The analyzer exposes unresolved and ambiguous references and only counts documented static evidence. The index uses bounded graph traversal for cyclic ancestor relationships.
 
-The additional RuboCop cops, persistent or parallel analysis, RBS and editor integrations, and HTML output are optional extensions in the roadmap. They are outside the 0.2.0 release candidate. Unit matching is conservative for classes with multiple reopenings, and Git mode still rebuilds each project snapshot. Empirical research into comprehension and AI effectiveness remains future work.
+Unit matching is conservative for classes with multiple reopenings. Git analysis uses complete snapshots for correctness and can reuse a matching cached analysis.
+
+## 0.3.0 release candidate
+
+The completed roadmap extensions include seven focused RuboCop cops, persistent JSON result caching, deterministic worker scheduling, opt-in RBS evidence, a stdio language server with [editor setup](editor-integration.md), and script-free HTML reports.
+
+The 38 tests and 199 assertions passed across Ruby 3.3.14, 3.4.8, and 4.0.10 with RuboCop 1.75.0 and 1.93.0. Core line coverage ranged from 95.7% to 95.9%. Both gems built and installed locally, and the installed language server completed a protocol session. The CLI self-analysis analyzed 23 files and 193 units. The baseline preserves the 51 existing violations under the current thresholds.
+
+A [historical pilot](../research/results.md) examined the association between file ICPs and later edits in Solidus and Rails. The [prospective trial protocol](../research/study-protocol.md) describes how to evaluate comprehension and coding-agent performance. Those outcomes still require recruited participants or authorized agent trials with a fixed run budget, tasks, and independent grading.

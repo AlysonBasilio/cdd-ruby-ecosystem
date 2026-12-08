@@ -19,7 +19,7 @@ module CDD
 
     MATCH_FLAGS = File::FNM_PATHNAME | File::FNM_EXTGLOB
 
-    attr_reader :path_thresholds, :baseline_exceptions, :dependency_roots
+    attr_reader :signature_patterns, :path_thresholds, :baseline_exceptions, :dependency_roots
     attr_reader :profile, :scopes, :thresholds, :strategy, :report_unresolved, :include_patterns, :exclude_patterns
 
     def self.load(path, overrides: {})
@@ -61,7 +61,8 @@ module CDD
       if (names = @dependency_roots.values.flatten).uniq != names
         raise Error, "Dependency roots must have one owner"
       end
-      project = mapping(input.fetch("project", {}), %w[include exclude])
+      project = mapping(input.fetch("project", {}), %w[include exclude signatures])
+      @signature_patterns = strings(project.fetch("signatures", []), "project.signatures")
       @include_patterns = strings(project.fetch("include", ["**/*.rb"]), "project.include")
       @exclude_patterns = strings(project.fetch("exclude", ["vendor/**/*", "node_modules/**/*", ".git/**/*"]), "project.exclude")
 
@@ -75,10 +76,11 @@ module CDD
     end
 
     def weight(rule) = @weights.fetch(rule)
-    def profile_version = 2
+    def profile_version = signature_patterns.empty? ? 2 : 3
 
     def selected_path?(path)
-      include_patterns.any? { |glob| File.fnmatch?(glob, path, MATCH_FLAGS) } &&
+      patterns = path.end_with?(".rbs") ? signature_patterns : include_patterns
+      patterns.any? { |glob| File.fnmatch?(glob, path, MATCH_FLAGS) } &&
         exclude_patterns.none? { |glob| File.fnmatch?(glob, path, MATCH_FLAGS) }
     end
 
@@ -96,7 +98,7 @@ module CDD
       Digest::SHA256.hexdigest(JSON.generate([
         profile, profile_version, scopes.sort, thresholds.sort, strategy, report_unresolved,
         include_patterns.sort, exclude_patterns.sort, @weights.sort,
-        path_thresholds.map { |pattern, limits| [pattern, limits.sort] }, dependency_roots.sort
+        path_thresholds.map { |pattern, limits| [pattern, limits.sort] }, dependency_roots.sort, signature_patterns.sort
       ]))
     end
 
