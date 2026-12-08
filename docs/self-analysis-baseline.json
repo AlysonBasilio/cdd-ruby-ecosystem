@@ -1,0 +1,1337 @@
+{
+  "version": 1,
+  "tool_version": "0.2.0",
+  "profile": "original",
+  "profile_version": 2,
+  "configuration": "5cc04368bd14e53b2cda8f922ff9ec976dcc0e673fab7a67ade11a3cf929adf6",
+  "units": {
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"class\",\"CDD::Analyzer\",1]": {
+      "name": "CDD::Analyzer",
+      "score": 63,
+      "violation": true,
+      "dependencies": [
+        "CDD::Configuration",
+        "CDD::Error",
+        "CDD::Index",
+        "CDD::Metrics",
+        "CDD::Scoring"
+      ],
+      "contributions": {
+        "condition_clause": 19,
+        "conditional": 21,
+        "exception_handling": 10,
+        "internal_coupling": 13
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#initialize\",1]": {
+      "name": "CDD::Analyzer#initialize",
+      "score": 1,
+      "violation": false,
+      "dependencies": [
+        "CDD::Configuration"
+      ],
+      "contributions": {
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#analyze_source\",1]": {
+      "name": "CDD::Analyzer#analyze_source",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#analyze_file\",1]": {
+      "name": "CDD::Analyzer#analyze_file",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#analyze_directory\",1]": {
+      "name": "CDD::Analyzer#analyze_directory",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#analyze_files\",1]": {
+      "name": "CDD::Analyzer#analyze_files",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#analyze_project\",1]": {
+      "name": "CDD::Analyzer#analyze_project",
+      "score": 6,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 2,
+        "exception_handling": 2,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#prepare_project\",1]": {
+      "name": "CDD::Analyzer#prepare_project",
+      "score": 3,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "exception_handling": 2,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#analyze_prepared_file\",1]": {
+      "name": "CDD::Analyzer#analyze_prepared_file",
+      "score": 5,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1,
+        "exception_handling": 2,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#analyze_snapshot\",1]": {
+      "name": "CDD::Analyzer#analyze_snapshot",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#project_fingerprint\",1]": {
+      "name": "CDD::Analyzer#project_fingerprint",
+      "score": 3,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "exception_handling": 2,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#read_source\",1]": {
+      "name": "CDD::Analyzer#read_source",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "exception_handling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#select_files\",1]": {
+      "name": "CDD::Analyzer#select_files",
+      "score": 14,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 6,
+        "conditional": 6,
+        "internal_coupling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#inside_root!\",1]": {
+      "name": "CDD::Analyzer#inside_root!",
+      "score": 16,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 7,
+        "conditional": 6,
+        "internal_coupling": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#analyze_inputs\",1]": {
+      "name": "CDD::Analyzer#analyze_inputs",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#parse_inputs\",1]": {
+      "name": "CDD::Analyzer#parse_inputs",
+      "score": 5,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#build_index\",1]": {
+      "name": "CDD::Analyzer#build_index",
+      "score": 1,
+      "violation": false,
+      "dependencies": [
+        "CDD::Index"
+      ],
+      "contributions": {
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/analyzer.rb\",\"method\",\"CDD::Analyzer#score_inputs\",1]": {
+      "name": "CDD::Analyzer#score_inputs",
+      "score": 7,
+      "violation": false,
+      "dependencies": [
+        "CDD::Metrics",
+        "CDD::Scoring"
+      ],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 3,
+        "internal_coupling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/baseline.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/baseline.rb\",\"module\",\"CDD::Baseline\",1]": {
+      "name": "CDD::Baseline",
+      "score": 31,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 14,
+        "conditional": 12,
+        "exception_handling": 2,
+        "internal_coupling": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/baseline.rb\",\"method\",\"CDD::Baseline#snapshot\",1]": {
+      "name": "CDD::Baseline#snapshot",
+      "score": 3,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/baseline.rb\",\"method\",\"CDD::Baseline#write\",1]": {
+      "name": "CDD::Baseline#write",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/baseline.rb\",\"method\",\"CDD::Baseline#compare\",1]": {
+      "name": "CDD::Baseline#compare",
+      "score": 19,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 7,
+        "conditional": 8,
+        "exception_handling": 2,
+        "internal_coupling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/baseline.rb\",\"method\",\"CDD::Baseline#moved_units\",1]": {
+      "name": "CDD::Baseline#moved_units",
+      "score": 6,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 4,
+        "conditional": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/baseline.rb\",\"method\",\"CDD::Baseline#move_key\",1]": {
+      "name": "CDD::Baseline#move_key",
+      "score": 3,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"class\",\"CDD::CLI\",1]": {
+      "name": "CDD::CLI",
+      "score": 104,
+      "violation": true,
+      "dependencies": [
+        "CDD::Analyzer",
+        "CDD::Baseline",
+        "CDD::Configuration",
+        "CDD::Error",
+        "CDD::ProjectChanges",
+        "CDD::SARIF"
+      ],
+      "contributions": {
+        "case_branch": 12,
+        "condition_clause": 40,
+        "conditional": 36,
+        "exception_handling": 2,
+        "internal_coupling": 14
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"method\",\"CDD::CLI.run\",1]": {
+      "name": "CDD::CLI.run",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"method\",\"CDD::CLI#initialize\",1]": {
+      "name": "CDD::CLI#initialize",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"method\",\"CDD::CLI#run\",1]": {
+      "name": "CDD::CLI#run",
+      "score": 63,
+      "violation": true,
+      "dependencies": [
+        "CDD::Analyzer",
+        "CDD::Error",
+        "CDD::ProjectChanges"
+      ],
+      "contributions": {
+        "case_branch": 3,
+        "condition_clause": 28,
+        "conditional": 21,
+        "exception_handling": 2,
+        "internal_coupling": 9
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"method\",\"CDD::CLI#configuration\",1]": {
+      "name": "CDD::CLI#configuration",
+      "score": 6,
+      "violation": false,
+      "dependencies": [
+        "CDD::Configuration"
+      ],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 2,
+        "internal_coupling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"method\",\"CDD::CLI#options\",1]": {
+      "name": "CDD::CLI#options",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"method\",\"CDD::CLI#report\",1]": {
+      "name": "CDD::CLI#report",
+      "score": 21,
+      "violation": true,
+      "dependencies": [
+        "CDD::SARIF"
+      ],
+      "contributions": {
+        "case_branch": 4,
+        "condition_clause": 7,
+        "conditional": 9,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"method\",\"CDD::CLI#baseline\",1]": {
+      "name": "CDD::CLI#baseline",
+      "score": 9,
+      "violation": true,
+      "dependencies": [
+        "CDD::Baseline"
+      ],
+      "contributions": {
+        "condition_clause": 3,
+        "conditional": 4,
+        "internal_coupling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/cli.rb\",\"method\",\"CDD::CLI#regression?\",1]": {
+      "name": "CDD::CLI#regression?",
+      "score": 5,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "case_branch": 5
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"class\",\"CDD::Error\",1]": {
+      "name": "CDD::Error",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"class\",\"CDD::Configuration\",1]": {
+      "name": "CDD::Configuration",
+      "score": 71,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 30,
+        "conditional": 23,
+        "exception_handling": 2,
+        "internal_coupling": 16
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration.load\",1]": {
+      "name": "CDD::Configuration.load",
+      "score": 11,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 4,
+        "conditional": 3,
+        "exception_handling": 2,
+        "internal_coupling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#initialize\",1]": {
+      "name": "CDD::Configuration#initialize",
+      "score": 22,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 8,
+        "conditional": 9,
+        "internal_coupling": 5
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#weight\",1]": {
+      "name": "CDD::Configuration#weight",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#profile_version\",1]": {
+      "name": "CDD::Configuration#profile_version",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#selected_path?\",1]": {
+      "name": "CDD::Configuration#selected_path?",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#threshold\",1]": {
+      "name": "CDD::Configuration#threshold",
+      "score": 4,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#fingerprint\",1]": {
+      "name": "CDD::Configuration#fingerprint",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#path_limits\",1]": {
+      "name": "CDD::Configuration#path_limits",
+      "score": 4,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 1,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#exceptions\",1]": {
+      "name": "CDD::Configuration#exceptions",
+      "score": 10,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 4,
+        "conditional": 3,
+        "internal_coupling": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#mapping\",1]": {
+      "name": "CDD::Configuration#mapping",
+      "score": 6,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 2,
+        "internal_coupling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#strings\",1]": {
+      "name": "CDD::Configuration#strings",
+      "score": 4,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 1,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#boolean\",1]": {
+      "name": "CDD::Configuration#boolean",
+      "score": 4,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 1,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/configuration.rb\",\"method\",\"CDD::Configuration#number\",1]": {
+      "name": "CDD::Configuration#number",
+      "score": 6,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 4,
+        "conditional": 1,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/git.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/git.rb\",\"module\",\"CDD::Git\",1]": {
+      "name": "CDD::Git",
+      "score": 35,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 13,
+        "conditional": 13,
+        "exception_handling": 2,
+        "internal_coupling": 6,
+        "iteration": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/git.rb\",\"method\",\"CDD::Git#revision\",1]": {
+      "name": "CDD::Git#revision",
+      "score": 3,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/git.rb\",\"method\",\"CDD::Git#changed_paths\",1]": {
+      "name": "CDD::Git#changed_paths",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/git.rb\",\"method\",\"CDD::Git#changes\",1]": {
+      "name": "CDD::Git#changes",
+      "score": 10,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 4,
+        "conditional": 5,
+        "iteration": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/git.rb\",\"method\",\"CDD::Git#sources\",1]": {
+      "name": "CDD::Git#sources",
+      "score": 16,
+      "violation": true,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 7,
+        "conditional": 6,
+        "internal_coupling": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/git.rb\",\"method\",\"CDD::Git#git\",1]": {
+      "name": "CDD::Git#git",
+      "score": 6,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1,
+        "exception_handling": 2,
+        "internal_coupling": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"class\",\"CDD::Index\",1]": {
+      "name": "CDD::Index",
+      "score": 97,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "case_branch": 6,
+        "condition_clause": 49,
+        "conditional": 39,
+        "iteration": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#internal?\",1]": {
+      "name": "CDD::Index#internal?",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#initialize\",1]": {
+      "name": "CDD::Index#initialize",
+      "score": 6,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 3,
+        "conditional": 2,
+        "iteration": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#declaration\",1]": {
+      "name": "CDD::Index#declaration",
+      "score": 5,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#constant\",1]": {
+      "name": "CDD::Index#constant",
+      "score": 5,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "case_branch": 2,
+        "condition_clause": 2,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#resolve\",1]": {
+      "name": "CDD::Index#resolve",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#lookup\",1]": {
+      "name": "CDD::Index#lookup",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#uncached_lookup\",1]": {
+      "name": "CDD::Index#uncached_lookup",
+      "score": 6,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 3,
+        "conditional": 2,
+        "iteration": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#resolve_path\",1]": {
+      "name": "CDD::Index#resolve_path",
+      "score": 16,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 9,
+        "conditional": 7
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#entry_at\",1]": {
+      "name": "CDD::Index#entry_at",
+      "score": 17,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 10,
+        "conditional": 7
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#ancestor_entry\",1]": {
+      "name": "CDD::Index#ancestor_entry",
+      "score": 6,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 3,
+        "conditional": 2,
+        "iteration": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#scan\",1]": {
+      "name": "CDD::Index#scan",
+      "score": 11,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "case_branch": 4,
+        "condition_clause": 4,
+        "conditional": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#scan_declaration\",1]": {
+      "name": "CDD::Index#scan_declaration",
+      "score": 18,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 10,
+        "conditional": 8
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/index.rb\",\"method\",\"CDD::Index#join\",1]": {
+      "name": "CDD::Index#join",
+      "score": 3,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/metrics.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/metrics.rb\",\"module\",\"CDD::Metrics\",1]": {
+      "name": "CDD::Metrics",
+      "score": 6,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 4
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/metrics.rb\",\"method\",\"CDD::Metrics#summarize\",1]": {
+      "name": "CDD::Metrics#summarize",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/metrics.rb\",\"method\",\"CDD::Metrics#distribution\",1]": {
+      "name": "CDD::Metrics#distribution",
+      "score": 6,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 4
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/project_changes.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/project_changes.rb\",\"module\",\"CDD::ProjectChanges\",1]": {
+      "name": "CDD::ProjectChanges",
+      "score": 17,
+      "violation": true,
+      "dependencies": [
+        "CDD::Git"
+      ],
+      "contributions": {
+        "condition_clause": 7,
+        "conditional": 6,
+        "internal_coupling": 4
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/project_changes.rb\",\"method\",\"CDD::ProjectChanges#analyze\",1]": {
+      "name": "CDD::ProjectChanges#analyze",
+      "score": 15,
+      "violation": true,
+      "dependencies": [
+        "CDD::Git"
+      ],
+      "contributions": {
+        "condition_clause": 6,
+        "conditional": 5,
+        "internal_coupling": 4
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/project_changes.rb\",\"method\",\"CDD::ProjectChanges#signature\",1]": {
+      "name": "CDD::ProjectChanges#signature",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/rails_rules.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/rails_rules.rb\",\"module\",\"CDD::RailsRules\",1]": {
+      "name": "CDD::RailsRules",
+      "score": 29,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 16,
+        "conditional": 13
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/rails_rules.rb\",\"method\",\"CDD::RailsRules#options\",1]": {
+      "name": "CDD::RailsRules#options",
+      "score": 5,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 3,
+        "conditional": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/rails_rules.rb\",\"method\",\"CDD::RailsRules#literal\",1]": {
+      "name": "CDD::RailsRules#literal",
+      "score": 3,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/rails_rules.rb\",\"method\",\"CDD::RailsRules#association\",1]": {
+      "name": "CDD::RailsRules#association",
+      "score": 21,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 11,
+        "conditional": 10
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 5,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#internal_dependency?\",1]": {
+      "name": "CDD#internal_dependency?",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#score\",1]": {
+      "name": "CDD#score",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#violation?\",1]": {
+      "name": "CDD#violation?",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#exceeded_by\",1]": {
+      "name": "CDD#exceeded_by",
+      "score": 3,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#dependencies\",1]": {
+      "name": "CDD#dependencies",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#contributions\",1]": {
+      "name": "CDD#contributions",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#to_h\",1]": {
+      "name": "CDD#to_h",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#complete?\",1]": {
+      "name": "CDD#complete?",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/result.rb\",\"method\",\"CDD#to_h\",2]": {
+      "name": "CDD#to_h",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/sarif.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/sarif.rb\",\"module\",\"CDD::SARIF\",1]": {
+      "name": "CDD::SARIF",
+      "score": 4,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/sarif.rb\",\"method\",\"CDD::SARIF#report\",1]": {
+      "name": "CDD::SARIF#report",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/sarif.rb\",\"method\",\"CDD::SARIF#violation\",1]": {
+      "name": "CDD::SARIF#violation",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/sarif.rb\",\"method\",\"CDD::SARIF#notification\",1]": {
+      "name": "CDD::SARIF#notification",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/sarif.rb\",\"method\",\"CDD::SARIF#location\",1]": {
+      "name": "CDD::SARIF#location",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"class\",\"CDD::Scoring\",1]": {
+      "name": "CDD::Scoring",
+      "score": 126,
+      "violation": true,
+      "dependencies": [
+        "CDD::RailsRules"
+      ],
+      "contributions": {
+        "case_branch": 19,
+        "condition_clause": 58,
+        "conditional": 48,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#initialize\",1]": {
+      "name": "CDD::Scoring#initialize",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#analyze\",1]": {
+      "name": "CDD::Scoring#analyze",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#walk\",1]": {
+      "name": "CDD::Scoring#walk",
+      "score": 16,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "case_branch": 3,
+        "condition_clause": 6,
+        "conditional": 7
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#namespace\",1]": {
+      "name": "CDD::Scoring#namespace",
+      "score": 6,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 3,
+        "conditional": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#score\",1]": {
+      "name": "CDD::Scoring#score",
+      "score": 23,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "case_branch": 16,
+        "condition_clause": 4,
+        "conditional": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#branch\",1]": {
+      "name": "CDD::Scoring#branch",
+      "score": 3,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 2
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#clauses\",1]": {
+      "name": "CDD::Scoring#clauses",
+      "score": 8,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 5,
+        "conditional": 3
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#call\",1]": {
+      "name": "CDD::Scoring#call",
+      "score": 26,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 18,
+        "conditional": 8
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#rails_references\",1]": {
+      "name": "CDD::Scoring#rails_references",
+      "score": 12,
+      "violation": true,
+      "dependencies": [
+        "CDD::RailsRules"
+      ],
+      "contributions": {
+        "condition_clause": 6,
+        "conditional": 5,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#coupling\",1]": {
+      "name": "CDD::Scoring#coupling",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#reference\",1]": {
+      "name": "CDD::Scoring#reference",
+      "score": 8,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 4,
+        "conditional": 4
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#add\",1]": {
+      "name": "CDD::Scoring#add",
+      "score": 20,
+      "violation": true,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 9,
+        "conditional": 11
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/scoring.rb\",\"method\",\"CDD::Scoring#within\",1]": {
+      "name": "CDD::Scoring#within",
+      "score": 2,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {
+        "condition_clause": 1,
+        "conditional": 1
+      }
+    },
+    "[\"gems/cdd-ruby/lib/cdd/version.rb\",\"module\",\"CDD\",1]": {
+      "name": "CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cdd/plugin.rb\",\"module\",\"RuboCop\",1]": {
+      "name": "RuboCop",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cdd/plugin.rb\",\"module\",\"RuboCop::CDD\",1]": {
+      "name": "RuboCop::CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cdd/plugin.rb\",\"class\",\"RuboCop::CDD::Plugin\",1]": {
+      "name": "RuboCop::CDD::Plugin",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cdd/plugin.rb\",\"method\",\"RuboCop::CDD::Plugin#about\",1]": {
+      "name": "RuboCop::CDD::Plugin#about",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cdd/plugin.rb\",\"method\",\"RuboCop::CDD::Plugin#supported?\",1]": {
+      "name": "RuboCop::CDD::Plugin#supported?",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cdd/plugin.rb\",\"method\",\"RuboCop::CDD::Plugin#rules\",1]": {
+      "name": "RuboCop::CDD::Plugin#rules",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cdd/version.rb\",\"module\",\"RuboCop\",1]": {
+      "name": "RuboCop",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cdd/version.rb\",\"module\",\"RuboCop::CDD\",1]": {
+      "name": "RuboCop::CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cop/cdd/intrinsic_complexity.rb\",\"module\",\"RuboCop\",1]": {
+      "name": "RuboCop",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cop/cdd/intrinsic_complexity.rb\",\"module\",\"RuboCop::Cop\",1]": {
+      "name": "RuboCop::Cop",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cop/cdd/intrinsic_complexity.rb\",\"module\",\"RuboCop::Cop::CDD\",1]": {
+      "name": "RuboCop::Cop::CDD",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cop/cdd/intrinsic_complexity.rb\",\"class\",\"RuboCop::Cop::CDD::IntrinsicComplexity\",1]": {
+      "name": "RuboCop::Cop::CDD::IntrinsicComplexity",
+      "score": 13,
+      "violation": true,
+      "dependencies": [
+        "CDD::Analyzer",
+        "CDD::Configuration",
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 4,
+        "conditional": 5,
+        "internal_coupling": 4
+      }
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cop/cdd/intrinsic_complexity.rb\",\"method\",\"RuboCop::Cop::CDD::IntrinsicComplexity#external_dependency_checksum\",1]": {
+      "name": "RuboCop::Cop::CDD::IntrinsicComplexity#external_dependency_checksum",
+      "score": 0,
+      "violation": false,
+      "dependencies": [],
+      "contributions": {}
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cop/cdd/intrinsic_complexity.rb\",\"method\",\"RuboCop::Cop::CDD::IntrinsicComplexity#on_new_investigation\",1]": {
+      "name": "RuboCop::Cop::CDD::IntrinsicComplexity#on_new_investigation",
+      "score": 5,
+      "violation": false,
+      "dependencies": [
+        "CDD::Error"
+      ],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 2,
+        "internal_coupling": 1
+      }
+    },
+    "[\"gems/rubocop-cdd/lib/rubocop/cop/cdd/intrinsic_complexity.rb\",\"method\",\"RuboCop::Cop::CDD::IntrinsicComplexity#analyzer\",1]": {
+      "name": "RuboCop::Cop::CDD::IntrinsicComplexity#analyzer",
+      "score": 8,
+      "violation": true,
+      "dependencies": [
+        "CDD::Analyzer",
+        "CDD::Configuration"
+      ],
+      "contributions": {
+        "condition_clause": 2,
+        "conditional": 3,
+        "internal_coupling": 3
+      }
+    }
+  }
+}

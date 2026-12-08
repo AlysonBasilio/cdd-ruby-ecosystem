@@ -9,9 +9,10 @@ module RuboCop
 
         def on_new_investigation
           root = Dir.pwd
-          path = File.expand_path(processed_source.file_path, root)
-          result = analyzer(root).analyze_project(root: root, paths: [],
-            sources: { path => processed_source.raw_source })
+          @analysis ||= analyzer(root)
+          @project ||= @analysis.prepare_project(root: root)
+          result = @analysis.analyze_prepared_file(@project, path: processed_source.file_path,
+            source: processed_source.raw_source)
           unless result.complete?
             diagnostic = result.diagnostics.first
             raise ::CDD::Error, "#{diagnostic[:file]}: #{diagnostic[:message]}"

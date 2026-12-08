@@ -1,24 +1,32 @@
 # Implementation status
 
-## Delivered
+## Published version
 
-The initial version contains two independent gemspecs, a Prism-based core, an API and CLI, fixture-based tests, project-aware constant resolution, four profiles, a RuboCop plugin, text/JSON/Markdown/SARIF reports, versioned baselines and regression policies, Git change-list reporting, and GitHub Actions configuration. Each gem can be built and installed independently. The RuboCop plugin uses the core for scoring.
+Version 0.1.0 of both gems is available under the MIT license on [GitHub](https://github.com/AlysonBasilio/cdd-ruby-ecosystem/releases/tag/v0.1.0) and on RubyGems for [cdd-ruby](https://rubygems.org/gems/cdd-ruby/versions/0.1.0) and [rubocop-cdd](https://rubygems.org/gems/rubocop-cdd/versions/0.1.0).
 
-MIT is the initial license. Both candidate names returned HTTP 404 from the RubyGems gem API during preparation. Availability can change. This repository has no configured public remote and the gems are unpublished.
+## 0.2.0 release candidate
 
-## Verification
+| Phase | Deliverable |
+| --- | --- |
+| Research and architecture | Methodology, Ruby counting interpretations, parser ADR, acceptance criteria and limitations |
+| Core analysis | Two versioned gems, configurable ICP profiles, source-located findings, CLI and Ruby API |
+| Coupling detection | Namespaces, aliases, ancestors, ownership categories, occurrence and unique counting, unresolved and ambiguous evidence |
+| RuboCop | Shared analysis, compatibility, suppression, cache invalidation and prepared index reuse |
+| Ruby and Rails | Optional Rails DSL rules, common association inference and recorded callback declarations |
+| Baselines and PRs | Explicit baseline snapshots and exceptions, move matching, changed and affected unit reports from working tree or index |
+| Reporting | Text, JSON, Markdown, CSV and SARIF, per-scope metrics and distributions |
+| Release preparation | Compatibility and packaging checks, dependency audit, reproducible benchmark script, release workflow, changelog and code of conduct |
 
-- On Ruby 3.4.8, the full suite passed with 14 tests and 58 assertions on both RuboCop 1.75.0 and 1.93.0. Tests cover score parity, inline suppression, multibyte locations, symlink bounds, Git change reporting, baselines, and machine reports.
-- Core line coverage was 83.5% (441 of 528 executable lines). RuboCop’s syntax check completed with zero findings across 27 files.
-- The Ruby Advisory Database audit reported no known vulnerabilities for the resolved lockfile at database revision `682e784be8a513f8c471c9aa86a2594de485ae3a`.
-- A generated 1,000-file benchmark produced 2,000 units and 4,000 ICPs. One run took 0.17 seconds for core analysis on the development environment. Run `bundle exec ruby benchmark/project.rb 1000` to reproduce the dataset. The measurement excludes fixture creation and covers a synthetic dataset, with no claim about production Rails throughput or peak memory.
-- Self-analysis completed across 15 files and 99 reported units, with 25 threshold violations.
-- Ruby 3.3 and 4.0 jobs are configured in CI. Those Ruby versions and hosted GitHub Actions have not been verified locally.
+## Verification and thresholds
 
-## Remaining work
+All 30 tests and 151 assertions passed across Ruby 3.3.14, 3.4.8, and 4.0.10 with RuboCop 1.75.0 and 1.93.0. Core line coverage was 95.3% in each environment. Both packages built and installed locally. The installed CLI and plugin reported the same fixture score. The lockfile audit found no known vulnerabilities using advisory database revision `22ff3aca77ace01220222b600abf7bc763f6d0cb`.
 
-- Broader dependency ownership and resolution, including aliases, external gems, stdlib and framework namespaces, ancestor lookup and ambiguous targets.
-- Broader Rails DSL coverage, inferred association targets, callbacks produced by the framework, and app-specific conventions.
-- Unit correspondence across file moves and more granular per-path thresholds, explicit baseline policy exceptions, and changed-unit/impact-only reporting. Git mode currently preserves correctness by analyzing the complete project.
-- More performance data from real medium Rails and large Ruby repositories, phase-level timing, peak memory measurements, and adapter index reuse. The adapter currently reads a fresh index for each investigation. No cache or parallel parser is implemented.
-- Release metadata such as a public homepage and disclosure contact requires a repository destination. Additional integrations and experimental metrics remain outside this version.
+Local self-analysis completed across 18 files and 134 reported units, with 35 threshold violations. `CDD::Scoring`, `CDD::CLI`, and `CDD::Index` contain the largest class totals. They centralize rule dispatch, command handling, and lexical resolution respectively. The rule-specific Rails logic is isolated in its own module. The checked-in baseline records existing scores at the configured limits. CI rejects new threshold violations without changing the limits or suppressing the existing findings.
+
+The [benchmark results](benchmarks.md) document the analyzed datasets and environment. The parser, resolver, and package checks assess the tool’s behavior. They do not measure human comprehension, maintainability, or coding agent performance.
+
+## Limitations and optional work
+
+Ruby permits runtime definitions and rebindings, custom lookup, and autoload order that static analysis cannot infer reliably. Rails can calculate association classes, delegate targets, or callback chains at runtime. The analyzer exposes unresolved and ambiguous references and only counts documented static evidence. The index uses bounded graph traversal for cyclic ancestor relationships.
+
+The additional RuboCop cops, persistent or parallel analysis, RBS and editor integrations, and HTML output are optional extensions in the roadmap. They are outside the 0.2.0 release candidate. Unit matching is conservative for classes with multiple reopenings, and Git mode still rebuilds each project snapshot. Empirical research into comprehension and AI effectiveness remains future work.

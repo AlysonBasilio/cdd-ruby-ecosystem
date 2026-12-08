@@ -10,5 +10,5 @@ Minitest.after_run do
   covered = lines.count(&:positive?)
   rate = lines.empty? ? 0 : (100.0 * covered / lines.size)
   puts format("Core line coverage: %.1f%% (%d/%d)", rate, covered, lines.size)
-  abort "Core line coverage below 75%" if rate < 75
+  abort "Core line coverage below 95%" if rate < 95
 end

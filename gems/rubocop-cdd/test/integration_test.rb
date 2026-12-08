@@ -1,7 +1,8 @@
 require "minitest/autorun"
 require "open3"
 require "tmpdir"
-require "cdd"
+require "cdd/cli"
+require "stringio"
 
 class RuboCopIntegrationTest < Minitest::Test
   SOURCE = <<~RUBY
@@ -55,6 +56,13 @@ class RuboCopIntegrationTest < Minitest::Test
       File.write(File.join(root, "work.rb"), SOURCE)
       result = CDD::Analyzer.new.analyze_project(root: root, paths: ["work.rb"])
       score = result.units.find { |unit| unit.scope == "class" }.score
+      out, err = StringIO.new, StringIO.new
+      Dir.chdir(root) do
+        assert_equal 0, ::CDD::CLI.run(%w[analyze --format json work.rb], out: out, err: err), err.string
+      end
+      cli_unit = JSON.parse(out.string).fetch("units").find { |unit| unit.fetch("scope") == "class" }
+      assert_equal score, cli_unit.fetch("score")
+      assert_equal ["Payment"], cli_unit.fetch("dependencies")
       offenses, status = run_cop(root)
       assert_equal 1, status
       assert_equal 1, offenses.length

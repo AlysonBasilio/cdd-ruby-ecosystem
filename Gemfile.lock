@@ -1,14 +1,15 @@
 PATH
   remote: gems/cdd-ruby
   specs:
-    cdd-ruby (0.1.0)
+    cdd-ruby (0.2.0)
+      csv (~> 3.3)
       prism (~> 1.0)
 
 PATH
   remote: gems/rubocop-cdd
   specs:
-    rubocop-cdd (0.1.0)
-      cdd-ruby (~> 0.1.0)
+    rubocop-cdd (0.2.0)
+      cdd-ruby (~> 0.2.0)
       lint_roller (~> 1.1)
       rubocop (>= 1.75, < 2)
 
@@ -16,6 +17,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     ast (2.4.3)
+    csv (3.3.2)
     json (3.2.0)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)

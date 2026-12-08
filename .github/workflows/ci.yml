@@ -31,14 +31,26 @@ jobs:
           status=0
           bundle exec cdd analyze --format json > cdd-report.json || status=$?
           test "$status" -le 1
+      - name: Report changed and affected units
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags origin "$BASE_COMMIT"
+          status=0
+          bundle exec cdd analyze --changed-only --base "$BASE_COMMIT" --format json > cdd-pr-report.json || status=$?
+          test "$status" -le 1
+      - name: Check CDD baseline
+        run: bundle exec cdd baseline check --baseline docs/self-analysis-baseline.json
       - name: Build packages
         run: |
           mkdir pkg
-          (cd gems/cdd-ruby && gem build cdd-ruby.gemspec -o ../../pkg/cdd-ruby-0.1.0.gem)
-          (cd gems/rubocop-cdd && gem build rubocop-cdd.gemspec -o ../../pkg/rubocop-cdd-0.1.0.gem)
+          (cd gems/cdd-ruby && gem build cdd-ruby.gemspec -o ../../pkg/cdd-ruby.gem)
+          (cd gems/rubocop-cdd && gem build rubocop-cdd.gemspec -o ../../pkg/rubocop-cdd.gem)
       - uses: actions/upload-artifact@v4
         with:
           name: cdd-ruby-${{ matrix.ruby }}-${{ strategy.job-index }}
           path: |
             cdd-report.json
+            cdd-pr-report.json
             pkg/*.gem

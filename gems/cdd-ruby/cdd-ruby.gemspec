@@ -12,4 +12,5 @@ Gem::Specification.new do |spec|
   spec.bindir = "exe"
   spec.executables = ["cdd"]
   spec.add_dependency "prism", "~> 1.0"
+  spec.add_dependency "csv", "~> 3.3"
 end

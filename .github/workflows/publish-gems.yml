@@ -2,6 +2,10 @@ name: Publish gems to RubyGems
 on:
   workflow_dispatch:
     inputs:
+      release_tag:
+        description: Published GitHub release tag such as v0.2.0
+        required: true
+        type: string
       rubygems_owner_id:
         description: Numeric RubyGems account ID that will own the gems
         required: true
@@ -21,10 +25,13 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
-      - name: Download the 0.1.0 release packages
+      - name: Download release packages
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download v0.1.0 --repo "$GITHUB_REPOSITORY" --pattern '*.gem' --pattern 'SHA256SUMS' --dir release
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.gem' --pattern 'SHA256SUMS' --dir release
       - name: Verify checksums
         working-directory: release
         run: sha256sum -c SHA256SUMS
@@ -32,12 +39,15 @@ jobs:
         with:
           owner: ${{ inputs.rubygems_owner_id }}
       - name: Publish the core, then the RuboCop plugin
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
         working-directory: release
         run: |
           set -euo pipefail
+          version="${RELEASE_TAG#v}"
           for name in cdd-ruby rubocop-cdd; do
-            package="$name-0.1.0.gem"
-            version_url="https://rubygems.org/api/v2/rubygems/$name/versions/0.1.0.json"
+            package="$name-$version.gem"
+            version_url="https://rubygems.org/api/v2/rubygems/$name/versions/$version.json"
             status=$(curl --silent --show-error --location --output /dev/null --write-out '%{http_code}' "$version_url")
             case "$status" in
               200)

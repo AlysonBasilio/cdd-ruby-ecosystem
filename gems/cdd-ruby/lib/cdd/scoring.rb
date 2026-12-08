@@ -2,14 +2,6 @@ module CDD
   class Scoring
     EACH = %i[each each_pair each_key each_value each_with_index map select filter reduce inject each_with_object flat_map].freeze
     META = %i[define_method define_singleton_method class_eval module_eval instance_eval class_exec module_exec instance_exec const_set remove_const alias_method].freeze
-    RAILS_CALLS = {
-      belongs_to: "rails_association", has_many: "rails_association", has_one: "rails_association",
-      has_and_belongs_to_many: "rails_association", validates: "rails_validation",
-      validate: "rails_validation", scope: "rails_scope", before_action: "rails_callback",
-      after_action: "rails_callback", around_action: "rails_callback",
-      before_save: "rails_callback", after_save: "rails_callback", after_commit: "rails_callback",
-      before_validation: "rails_callback", before_create: "rails_callback", after_create: "rails_callback"
-    }.freeze
     COMPOSITION = { include: "module_inclusion", extend: "module_extension", prepend: "module_prepending" }.freeze
 
     Frame = Struct.new(:name, :scope, :location, :events, keyword_init: true)
@@ -39,7 +31,7 @@ module CDD
         receiver = node.receiver
         owner = receiver && !receiver.is_a?(Prism::SelfNode) ? (@index.constant(receiver) || "(dynamic receiver)") : context.name
         delimiter = receiver || singleton ? "." : "#"
-        within("#{owner}#{delimiter}#{node.name}", "method", node.name_loc) do
+        within("#{owner}#{delimiter}#{node.name}", "method", node.name_loc, source_location: node.location) do
           node.compact_child_nodes.each { |child| walk(child, context, singleton: singleton) }
         end
       when Prism::SingletonClassNode
@@ -56,7 +48,7 @@ module CDD
     def namespace(node, context)
       inner = @index.declaration(node, context)
       class_node = node.is_a?(Prism::ClassNode)
-      within(inner.name, class_node ? "class" : "module", node.constant_path.location) do
+      within(inner.name, class_node ? "class" : "module", node.constant_path.location, source_location: node.location) do
         if class_node && node.superclass
           add("inheritance", node.superclass.location)
           walk(node.superclass, context)
@@ -129,21 +121,33 @@ module CDD
       add("dynamic_dispatch", location) if %i[send __send__ public_send].include?(name)
       add("metaprogramming", location) if META.include?(name)
       add(COMPOSITION[name], location) if COMPOSITION.key?(name) && (!node.receiver || node.receiver.is_a?(Prism::SelfNode))
-      rule = RAILS_CALLS[name]
-      if rule && !node.receiver && %w[class module].include?(@frames.last.scope)
+      rule = RailsRules::CALLS[name]
+      if rule && @config.weight(rule) && !node.receiver && %w[class module].include?(@frames.last.scope)
         add(rule, location)
-        association_target(node, context) if rule == "rails_association" && @config.weight(rule)
+        rails_references(node, context, rule)
       end
     end
 
-    def association_target(node, context)
-      options = node.arguments&.arguments&.grep(Prism::KeywordHashNode)&.last
-      pair = options&.elements&.grep(Prism::AssocNode)&.find do |item|
-        item.key.is_a?(Prism::SymbolNode) && item.key.unescaped == "class_name"
+    def rails_references(node, context, rule)
+      if rule == "rails_association" && (association = RailsRules.association(node))
+        target, origin = association
+        if target == :dynamic
+          if @config.report_unresolved
+            add("internal_coupling", origin.location, dependency: "(dynamic association)",
+              resolution: "unresolved", dependency_kind: "unresolved")
+          end
+        else
+          # Rails model lookup checks the model's namespace before searching outward.
+          parts = context.name.split("::")
+          nesting = parts.length.downto(1).map { |length| parts.first(length).join("::") }
+          reference(target, origin.location, Index::Context.new(context.name, nesting))
+        end
+      elsif %w[rails_callback rails_validation].include?(rule) && node.name != :validates
+        node.arguments&.arguments&.grep(Prism::SymbolNode)&.each do |callback|
+          add(rule, callback.location, dependency: "#{context.name}##{callback.unescaped}",
+            resolution: "declared", dependency_kind: "rails_hook")
+        end
       end
-      value = pair&.value
-      return unless value.is_a?(Prism::StringNode) && value.unescaped.match?(/\A(?:::)?[A-Z]\w*(?:::[A-Z]\w*)*\z/)
-      reference(value.unescaped, value.location, context)
     end
 
     def coupling(node, context)
@@ -152,15 +156,16 @@ module CDD
     end
 
     def reference(raw, location, context)
-      resolved = @index.resolve(raw, context)
-      return if resolved == context.name || (!resolved && @index.builtin?(raw))
-      return unless resolved || @config.report_unresolved
+      target = @index.lookup(raw, context)
+      return if target.name == context.name
+      unknown = %w[unresolved ambiguous].include?(target.kind)
+      return if unknown && !@config.report_unresolved
 
-      add("internal_coupling", location, dependency: resolved || raw,
-        resolution: resolved ? "resolved" : "unresolved")
+      status = unknown ? target.kind : "resolved"
+      add("internal_coupling", location, dependency: target.name, resolution: status, dependency_kind: target.kind)
     end
 
-    def add(rule, location, dependency: nil, resolution: nil)
+    def add(rule, location, dependency: nil, resolution: nil, dependency_kind: nil)
       weight = @config.weight(rule)
       return if weight.nil? && !dependency
       category = dependency ? "coupling" : rule.split("_").first
@@ -172,14 +177,14 @@ module CDD
         "ruby"
       end
       label = rule.tr("_", " ")
-      message = dependency ? "#{resolution.capitalize} project constant #{dependency}" : label.capitalize
+      message = dependency ? "#{resolution.capitalize} #{dependency_kind} reference #{dependency}" : label.capitalize
       finding = Finding.new(rule: rule, name: label, category: category,
-        weight: resolution == "unresolved" ? 0 : (weight || 0),
+        weight: dependency && !%w[class module].include?(dependency_kind) ? 0 : (weight || 0),
         file: @file, line: location.start_line, column: location.start_column + 1,
         end_line: location.end_line, end_column: location.end_column + 1,
         start_offset: location.start_offset, length: location.length,
         unit: @frames.last.name, methodology: methodology, message: message,
-        dependency: dependency, resolution: resolution)
+        dependency: dependency, resolution: resolution, dependency_kind: dependency_kind)
       @frames.reverse_each do |frame|
         frame.events << finding
         next unless %w[class module].include?(frame.scope)
@@ -189,14 +194,14 @@ module CDD
       end
     end
 
-    def within(name, scope, location)
+    def within(name, scope, location, source_location: location)
       @exception_else ||= {}
       frame = Frame.new(name: name, scope: scope, location: location, events: [])
       @frames << frame
       yield
       @frames.pop
       references = frame.events.select(&:dependency)
-      findings = frame.events.reject { |event| event.resolution == "unresolved" }
+      findings = frame.events.reject { |event| event.dependency && !event.internal_dependency? }
       if @config.strategy != "occurrences"
         findings = findings.uniq { |event| event.dependency || event.object_id }
       end
@@ -204,8 +209,9 @@ module CDD
       @ids[key] += 1
       @units << Unit.new(id: JSON.generate([*key, @ids[key]]), name: name, scope: scope, file: @file,
         line: location.start_line, column: location.start_column + 1, offset: location.start_offset,
-        length: location.length, findings: findings.freeze, references: references.freeze,
-        threshold: @config.thresholds[scope])
+        length: location.length, source_fingerprint: Digest::SHA256.hexdigest(source_location.slice),
+        findings: findings.freeze, references: references.freeze,
+        threshold: @config.threshold(scope, @file))
     end
   end
 end
