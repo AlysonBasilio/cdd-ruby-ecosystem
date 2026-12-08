@@ -1,0 +1,35 @@
+name: Attach gem packages to GitHub release
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - name: Build both gems
+        run: |
+          mkdir pkg
+          (cd gems/cdd-ruby && gem build cdd-ruby.gemspec --output ../../pkg/cdd-ruby.gem)
+          (cd gems/rubocop-cdd && gem build rubocop-cdd.gemspec --output ../../pkg/rubocop-cdd.gem)
+      - name: Verify version and upload packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        working-directory: pkg
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          for name in cdd-ruby rubocop-cdd; do
+            test "$(ruby -rrubygems/package -e 'puts Gem::Package.new(ARGV.fetch(0)).spec.version' "$name.gem")" = "$version"
+            mv "$name.gem" "$name-$version.gem"
+          done
+          sha256sum ./*.gem > SHA256SUMS
+          gh release upload "$RELEASE_TAG" ./*.gem SHA256SUMS
